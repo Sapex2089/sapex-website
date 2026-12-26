@@ -1,6 +1,6 @@
 (function () {
   // Set the recipient email address below (e.g. "info@example.com") to pre-fill the To: field.
-  const CONTACT_EMAIL = "isaac@sapexpng.com";
+  const CONTACT_EMAIL = "isaac@sapexmine.com";
 
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
