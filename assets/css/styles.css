@@ -47,6 +47,16 @@ a {
   text-decoration: none;
 }
 
+.text-link {
+  color: var(--copper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-link:hover {
+  color: var(--ink);
+}
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

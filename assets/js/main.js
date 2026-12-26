@@ -1,6 +1,6 @@
 (function () {
   // Set the recipient email address below (e.g. "info@example.com") to pre-fill the To: field.
-  const CONTACT_EMAIL = "";
+  const CONTACT_EMAIL = "isaac@sapexpng.com";
 
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
@@ -49,7 +49,7 @@
           </div>
           <div>
             <h3>Principal</h3>
-            <p>Isaac Madrino Piwen<br>Director<br>Tabubil, Western Province, PNG</p>
+            <p>Isaac Madrino Piwen<br>Director<br>Tabubil, Western Province, PNG<br><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
           </div>
         </div>
         <p class="legal">&copy; ${new Date().getFullYear()} SAPEX Mining Systems and Processes Limited. All rights reserved.</p>
