@@ -1,4 +1,7 @@
 (function () {
+  // Set the recipient email address below (e.g. "info@example.com") to pre-fill the To: field.
+  const CONTACT_EMAIL = "";
+
   const path = (location.pathname.split("/").pop() || "index.html").toLowerCase();
 
   const header = document.getElementById("site-header");
@@ -6,7 +9,7 @@
     header.innerHTML = `
       <div class="wrap nav">
         <a class="brand" href="index.html">
-        <img src="assets/img/sapex-logo.png" alt="SAPEX Logo">
+          <img src="assets/img/sapex-logo.png" alt="SAPEX Logo" width="76" height="79">
           <span class="brand-text">
             <strong>SAPEX</strong>
             <span>Mining Systems and Processes</span>
@@ -36,18 +39,20 @@
           </div>
           <div>
             <h3>Pages</h3>
-            <p><a href="index.html">Home</a><br>
-            <a href="about.html">About</a><br>
-            <a href="services.html">Services</a><br>
-            <a href="capability.html">Capability</a><br>
-            <a href="contact.html">Contact</a></p>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="capability.html">Capability</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
           </div>
           <div>
             <h3>Principal</h3>
             <p>Isaac Madrino Piwen<br>Director<br>Tabubil, Western Province, PNG</p>
           </div>
         </div>
-        <p class="legal">© ${new Date().getFullYear()} SAPEX Mining Systems and Processes Limited. All rights reserved.</p>
+        <p class="legal">&copy; ${new Date().getFullYear()} SAPEX Mining Systems and Processes Limited. All rights reserved.</p>
       </div>`;
   }
 
@@ -60,9 +65,24 @@
   const toggle = document.querySelector(".menu-toggle");
   const links = document.getElementById("nav-links");
   if (toggle && links) {
+    const closeMenu = () => {
+      links.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
+
     toggle.addEventListener("click", () => {
       const open = links.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    links.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
     });
   }
 
@@ -84,13 +104,24 @@
         return;
       }
 
+      const emailInput = form.querySelector('input[name="email"]');
+      if (emailInput && !emailInput.checkValidity()) {
+        status.className = "form-status err";
+        status.textContent = "Please enter a valid email address.";
+        emailInput.focus();
+        return;
+      }
+
       const subject = encodeURIComponent(`SAPEX enquiry — ${service || "General"}`);
       const body = encodeURIComponent(
         `Name: ${name}\nOrganisation: ${org}\nEmail: ${email}\nService: ${service}\n\n${message}`
       );
+
       status.className = "form-status ok";
-      status.textContent = "Enquiry prepared. Your email application will open with the message ready to send to the Director.";
-      window.location.href = `mailto:?subject=${subject}&body=${body}`;
+      status.textContent = CONTACT_EMAIL
+        ? "Enquiry prepared. Your email application will open with the message ready to send to the Director."
+        : "Enquiry draft prepared. Your email application will open — please add the Director's email address before sending.";
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     });
   }
 })();
